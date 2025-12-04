@@ -1,0 +1,155 @@
+{% extends "base.html" %} {% block content %}
+<section class="card">
+  <div class="card-title-row">
+    <div class="card-title">module 05</div>
+    <div class="badge">footprint score</div>
+  </div>
+
+  <div class="card-main">Digital Footprint Exposure Estimator</div>
+  <p class="card-desc">
+    Answer a few questions about your social accounts, privacy settings and
+    contact info usage. Python will estimate how exposed your digital footprint
+    is on the internet.
+  </p>
+
+  <div class="form-card">
+    <form method="POST" class="form">
+      <!-- Q1 -->
+      <div>
+        <div class="label">number of social / online accounts</div>
+        <div class="option-row">
+          <label class="option-pill">
+            <input type="radio" name="social_accounts" value="few" required />
+            1–3 accounts
+          </label>
+          <label class="option-pill">
+            <input type="radio" name="social_accounts" value="medium" />
+            4–7 accounts
+          </label>
+          <label class="option-pill">
+            <input type="radio" name="social_accounts" value="many" />
+            8+ accounts
+          </label>
+        </div>
+      </div>
+
+      <!-- Q2 -->
+      <div>
+        <div class="label">profile visibility</div>
+        <div class="option-row">
+          <label class="option-pill">
+            <input type="radio" name="public_profiles" value="all_public" required />
+            Most profiles are public
+          </label>
+          <label class="option-pill">
+            <input type="radio" name="public_profiles" value="mixed" />
+            Mix of public and private
+          </label>
+          <label class="option-pill">
+            <input type="radio" name="public_profiles" value="mostly_private" />
+            Mostly private / locked
+          </label>
+        </div>
+      </div>
+
+      <!-- Q3 -->
+      <div>
+        <div class="label">old unused accounts</div>
+        <div class="option-row">
+          <label class="option-pill">
+            <input type="radio" name="old_accounts" value="yes" required />
+            Yes, I have many old accounts
+          </label>
+          <label class="option-pill">
+            <input type="radio" name="old_accounts" value="no" />
+            No, I delete/close accounts I don't use
+          </label>
+        </div>
+      </div>
+
+      <!-- Q4 -->
+      <div>
+        <div class="label">phone number usage</div>
+        <div class="option-row">
+          <label class="option-pill">
+            <input type="radio" name="phone_shared" value="everywhere" required />
+            I give my number to most apps/sites
+          </label>
+          <label class="option-pill">
+            <input type="radio" name="phone_shared" value="sometimes" />
+            Only to some important apps
+          </label>
+          <label class="option-pill">
+            <input type="radio" name="phone_shared" value="rarely" />
+            I rarely share my number online
+          </label>
+        </div>
+      </div>
+
+      <!-- Q5 -->
+      <div>
+        <div class="label">email strategy</div>
+        <div class="option-row">
+          <label class="option-pill">
+            <input
+              type="radio"
+              name="email_used"
+              value="one_for_everything"
+              required
+            />
+            One email ID for everything
+          </label>
+          <label class="option-pill">
+            <input
+              type="radio"
+              name="email_used"
+              value="separate_for_important"
+            />
+            Separate email for banking/important stuff
+          </label>
+          <label class="option-pill">
+            <input type="radio" name="email_used" value="spam_email" />
+            I use a spam email for random signups
+          </label>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary">
+        <span>🌐</span> Calculate footprint score
+      </button>
+    </form>
+  </div>
+
+    {% if result %}
+  <div class="result-panel">
+    <div class="result-label">{{ result.label }}</div>
+    <div class="result-score">{{ result.score }} / 100</div>
+    <div class="result-message">{{ result.message }}</div>
+
+    {% if result.dimensions %}
+    <div class="result-tags">
+      <span class="tag-chip">
+        account surface: {{ result.dimensions.account_surface }} / 100
+      </span>
+      <span class="tag-chip">
+        identity exposure: {{ result.dimensions.identity_exposure }} / 100
+      </span>
+      <span class="tag-chip">
+        legacy risk: {{ result.dimensions.legacy_risk }} / 100
+      </span>
+      <span class="tag-chip">
+        contact surface: {{ result.dimensions.contact_surface }} / 100
+      </span>
+    </div>
+    {% endif %}
+
+    <ul class="tip-list">
+      {% for note in result.notes %}
+      <li>{{ note }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+
+</section>
+{% endblock %}

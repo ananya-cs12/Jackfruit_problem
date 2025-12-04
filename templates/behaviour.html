@@ -1,0 +1,158 @@
+{% extends "base.html" %} {% block content %}
+<section class="card">
+  <div class="card-title-row">
+    <div class="card-title">module 02</div>
+    <div class="badge">behaviour scan</div>
+  </div>
+
+  <div class="card-main">Online Habit Risk Profiler</div>
+  <p class="card-desc">
+    Five quick questions about how you exist on the internet. Python turns your
+    answers into a Cyber Safety Score and a brutally honest archetype.
+  </p>
+
+  <div class="form-card">
+    <form method="POST" class="form">
+      <!-- Q1 -->
+      <div>
+        <div class="label">password reuse</div>
+        <div class="option-row">
+          <label class="option-pill">
+            <input
+              type="radio"
+              name="reuse_passwords"
+              value="often"
+              required
+            />
+            I reuse the same one everywhere 😬
+          </label>
+          <label class="option-pill">
+            <input type="radio" name="reuse_passwords" value="sometimes" />
+            I reuse on a few sites…
+          </label>
+          <label class="option-pill">
+            <input type="radio" name="reuse_passwords" value="never" />
+            I use different ones for everything.
+          </label>
+        </div>
+      </div>
+
+      <!-- Q2 -->
+      <div>
+        <div class="label">two-factor authentication (2FA)</div>
+        <div class="option-row">
+          <label class="option-pill">
+            <input type="radio" name="twofa" value="always" required />
+            It’s on for all important accounts.
+          </label>
+          <label class="option-pill">
+            <input type="radio" name="twofa" value="sometimes" />
+            Only for some apps/sites.
+          </label>
+          <label class="option-pill">
+            <input type="radio" name="twofa" value="never" />
+            I live life on the edge 😎
+          </label>
+        </div>
+      </div>
+
+      <!-- Q3 -->
+      <div>
+        <div class="label">clicking random links</div>
+        <div class="option-row">
+          <label class="option-pill">
+            <input type="radio" name="click_links" value="yes" required />
+            I click whatever looks interesting 💀
+          </label>
+          <label class="option-pill">
+            <input type="radio" name="click_links" value="sometimes" />
+            Only if a friend sends it.
+          </label>
+          <label class="option-pill">
+            <input type="radio" name="click_links" value="no" />
+            I’m suspicious of every link.
+          </label>
+        </div>
+      </div>
+
+      <!-- Q4 -->
+      <div>
+        <div class="label">public wi-fi usage</div>
+        <div class="option-row">
+          <label class="option-pill">
+            <input type="radio" name="public_wifi" value="banking" required />
+            I even do banking on it…
+          </label>
+          <label class="option-pill">
+            <input type="radio" name="public_wifi" value="normal" />
+            Just normal browsing &amp; socials.
+          </label>
+          <label class="option-pill">
+            <input type="radio" name="public_wifi" value="vpn" />
+            I use VPN / avoid sensitive stuff.
+          </label>
+          <label class="option-pill">
+            <input type="radio" name="public_wifi" value="rare" />
+            I rarely use public Wi-Fi.
+          </label>
+        </div>
+      </div>
+
+      <!-- Q5 -->
+      <div>
+        <div class="label">device lock</div>
+        <div class="option-row">
+          <label class="option-pill">
+            <input type="radio" name="device_lock" value="none" required />
+            No lock / swipe only 😶
+          </label>
+          <label class="option-pill">
+            <input type="radio" name="device_lock" value="pin" />
+            PIN / simple pattern.
+          </label>
+          <label class="option-pill">
+            <input type="radio" name="device_lock" value="strong" />
+            Strong PIN / biometrics.
+          </label>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary">
+        <span>🧪</span> Run behaviour scan
+      </button>
+    </form>
+  </div>
+
+    {% if result %}
+  <div class="result-panel">
+    <div class="result-label">{{ result.archetype }}</div>
+    <div class="result-score">{{ result.score }} / 100</div>
+    <div class="result-message">{{ result.message }}</div>
+
+    {% if result.dimensions %}
+    <div class="result-tags">
+      <span class="tag-chip">
+        account security: {{ result.dimensions.account_security }} / 100
+      </span>
+      <span class="tag-chip">
+        click hygiene: {{ result.dimensions.click_hygiene }} / 100
+      </span>
+      <span class="tag-chip">
+        device security: {{ result.dimensions.device_security }} / 100
+      </span>
+      <span class="tag-chip">
+        network hygiene: {{ result.dimensions.network_hygiene }} / 100
+      </span>
+    </div>
+    {% endif %}
+
+    <ul class="tip-list">
+      {% for tip in result.tips %}
+      <li>{{ tip }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+
+</section>
+{% endblock %}

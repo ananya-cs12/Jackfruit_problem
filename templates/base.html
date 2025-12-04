@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Cyber Persona Analyzer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="navbar">
+        <div class="brand">
+          <div class="brand-logo"></div>
+          <div>
+            <div class="brand-title">Cyber Persona</div>
+            <div class="brand-sub">attack surface visualizer</div>
+          </div>
+        </div>
+        <nav class="nav-links">
+  <a href="{{ url_for('home') }}" class="nav-link">Home</a>
+  <a href="{{ url_for('password_page') }}" class="nav-link">Password</a>
+  <a href="{{ url_for('behaviour_page') }}" class="nav-link">Habits</a>
+  <a href="{{ url_for('crypto_page') }}" class="nav-link">Crypto Lab</a>
+  <a href="{{ url_for('phishing_page') }}" class="nav-link">Phishing</a>
+  <a href="{{ url_for('footprint_page') }}" class="nav-link">Footprint</a>
+</nav>
+
+      </header>
+
+      {% block content %}{% endblock %}
+
+    
+    </main>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+  </body>
+</html>

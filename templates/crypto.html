@@ -1,0 +1,79 @@
+{% extends "base.html" %} {% block content %}
+<section class="card">
+  <div class="card-title-row">
+    <div class="card-title">module 03</div>
+    <div class="badge">crypto lab</div>
+  </div>
+
+  <div class="card-main">Caesar Cipher Encryption Lab</div>
+  <p class="card-desc">
+    Experiment with a classic Caesar cipher. Type a message, pick a shift and
+    choose whether to encrypt or decrypt. Python will transform your text in
+    the backend.
+  </p>
+
+  <div class="form-card">
+    <form method="POST" class="form">
+      <div>
+        <div class="label">text</div>
+        <textarea
+          name="text"
+          class="textarea"
+          placeholder="enter the message you want to encrypt or decrypt"
+          required
+        ></textarea>
+      </div>
+
+      <div>
+        <label class="label" for="shift-input">shift value</label>
+        <input
+          id="shift-input"
+          type="number"
+          name="shift"
+          class="input"
+          value="3"
+          required
+        />
+      </div>
+
+      <div>
+        <div class="label">mode</div>
+        <div class="option-row">
+          <label class="option-pill">
+            <input type="radio" name="mode" value="encrypt" checked />
+            Encrypt
+          </label>
+          <label class="option-pill">
+            <input type="radio" name="mode" value="decrypt" />
+            Decrypt
+          </label>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary">
+        <span>🧪</span> Run cipher
+      </button>
+    </form>
+  </div>
+
+  {% if crypto_result %}
+  <div class="result-panel" style="margin-top: 20px">
+    <div class="result-label">
+      {{ 'Encrypted' if crypto_result.mode == 'encrypt' else 'Decrypted' }} text
+    </div>
+    <div class="result-message" style="white-space: pre-wrap; margin-top: 8px">
+      {{ crypto_result.output_text }}
+    </div>
+
+    <ul class="tip-list">
+      <li>Shift used: {{ crypto_result.shift }}</li>
+      <li>Mode: {{ crypto_result.mode|capitalize }}</li>
+      <li>
+        Note: Caesar cipher is very easy to break – this is just to understand
+        the basics of encryption. Real systems use much stronger algorithms.
+      </li>
+    </ul>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

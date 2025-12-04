@@ -1,0 +1,46 @@
+{% extends "base.html" %} {% block content %}
+<section class="card">
+  <div class="card-title-row">
+    <div class="card-title">module 04</div>
+    <div class="badge">phishing analyzer</div>
+  </div>
+
+  <div class="card-main">Suspicious Message / Phishing Detector</div>
+  <p class="card-desc">
+    Paste the text of an email, DM, or SMS that feels “off”. The analyzer will
+    look for common phishing patterns and give you a risk score with red flags.
+  </p>
+
+  <div class="form-card">
+    <form method="POST" class="form">
+      <div>
+        <div class="label">message content</div>
+        <textarea
+          name="message"
+          class="textarea"
+          placeholder="paste the full message here – without your personal details"
+          required
+        ></textarea>
+      </div>
+
+      <button type="submit" class="btn btn-primary">
+        <span>🕵️‍♀️</span> Analyze message
+      </button>
+    </form>
+  </div>
+
+  {% if analysis %}
+  <div class="result-panel">
+    <div class="result-label">{{ analysis.label }}</div>
+    <div class="result-score">{{ analysis.score }} / 100</div>
+    <div class="result-message">{{ analysis.message }}</div>
+
+    <ul class="tip-list">
+      {% for flag in analysis.red_flags %}
+      <li>{{ flag }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

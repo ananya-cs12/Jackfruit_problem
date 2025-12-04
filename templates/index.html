@@ -1,0 +1,89 @@
+{% extends "barid grid-2">
+  <div class="card">
+    <div class="card-title-row">
+      <div class="card-title">welcome to</div>
+      
+    </div>
+    <h1 class="card-main">
+      <span class="glitch-title" data-text="CYBER PERSONA ANALYZER"><span>CYBER PERSONA ANALYZER</span></span
+      >
+    </h1>
+    <p class="card-desc" style="margin-top: 8px">
+      A  dashboard that tests your passwords, online behaviour,
+      messages and digital footprint, then tells you how hackable your life
+      currently is.
+    </p>
+
+    <div class="btn-rse.html" %} {% block content %}
+<section class="gow">
+      <a href="{{ url_for('password_page') }}" class="btn btn-primary">
+        <span></span> Password Lab
+      </a>
+      <a href="{{ url_for('behaviour_page') }}" class="btn btn-ghost">
+        <span></span> Habits Scan
+      </a>
+      <a href="{{ url_for('crypto_page') }}" class="btn btn-ghost">
+        <span></span> Crypto Lab
+      </a>
+      <a href="{{ url_for('phishing_page') }}" class="btn btn-ghost">
+        <span></span> Phishing Check
+      </a>
+      <a href="{{ url_for('footprint_page') }}" class="btn btn-ghost">
+        <span></span> Footprint Score
+      </a>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="card-title-row">
+      </div>
+      <div class="card-main">Password Strength &amp; Crackability</div>
+      <p class="card-desc">
+        Python evaluates your password on length, complexity and common patterns
+        to score its resistance to brute-force and basic cracking.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-title-row">
+      </div>
+      <div class="card-main">Online Habit Risk Profiler</div>
+      <p class="card-desc">
+        A short quiz about your digital behaviour that outputs your threat
+        level – from “walking data breach” to “cyber guardian”.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-title-row">
+      </div>
+      <div class="card-main">Text Encryption &amp; Decryption Sandbox</div>
+      <p class="card-desc">
+        Experiment with a classical Caesar cipher using Python to encrypt and
+        decrypt short messages and understand basic encryption concepts.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-title-row">
+     </div>
+      <div class="card-main">Suspicious Message Detector</div>
+      <p class="card-desc">
+        Paste an email or DM text and the system checks for scammy phrases,
+        links and red flags to estimate how “phishy” it is.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-title-row">
+      </div>
+      <div class="card-main">Digital Exposure Estimator</div>
+      <p class="card-desc">
+        Estimate how exposed you are online based on number of accounts,
+        privacy settings, phone/email usage and old inactive logins.
+      </p>
+    </div>
+  </div>
+</section>
+{% endblock %}
